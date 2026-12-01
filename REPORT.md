@@ -151,9 +151,13 @@ format — без зауважень, wheel успішно зібрано та �
 перевірки: Python 3.15.2. Для успішного CLI очікується код 0, для помилкового
 входу — код 2. Додатковий тест імітує CP1252-консоль і перевіряє UTF-8
 вивід українського звіту та помилки. Workflow налаштовано на Ubuntu, Windows
-і macOS, але виправлення ще не pushed, тому потрібен повторний запуск CI.
+і macOS. У [CI-запуску PR #53](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751296283)
+усі три платформи пройшли перевірки. Після merge успішно завершився
+[CI-запуск на main #79](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751628515);
+він створив wheel artifacts `wheel-ubuntu-latest-79`,
+`wheel-windows-latest-79` і `wheel-macos-latest-79`.
 
-## 9. Issues і версія
+## 9. Issues, Pull Request, CI і версія
 
 Для лабораторної створено шість Issues з префіксом `[Lab 6]`:
 
@@ -164,9 +168,15 @@ format — без зауважень, wheel успішно зібрано та �
 - [#51 — аналіз і агрегування](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/issues/51)
 - [#52 — CI на трьох ОС і wheel artifacts](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/issues/52)
 
-Версію Python-пакета встановлено як `6.0.0`. Git-тег ще не створювався:
-він має вказувати на commit із цими змінами, якого наразі немає. Pull Request
-не створювався; CI та його артефакти з'являться після push гілки.
+Pull Request [#53 — Python-пакет для аналізу складу автозапчастин](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/pull/53)
+об'єднано в `main`. PR CI пройшов на Ubuntu, Windows і macOS; успішний
+післязлиттєвий CI-запуск #79 також створив JAR і wheel artifacts для всіх
+трьох платформ.
+
+Версію Python-пакета встановлено як `6.0.0`. Git-тег ще не створено.
+Очікувана назва — `v6.0.0`; [передбачуване посилання на GitHub Release/tag](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/releases/tag/v6.0.0)
+є шаблоном і стане доступним після створення тегу/release на відповідному
+commit.
 
 ## 10. Відповіді на контрольні питання
 
@@ -251,5 +261,7 @@ format — без зауважень, wheel успішно зібрано та �
 типізовано завантажує та валідує CSV, виконує відбір за порогом, агрегує
 вартість `Decimal` за виробником, визначає унікальних виробників і надає
 CLI для формування звіту. Позитивні, граничні та помилкові сценарії
-покрито локальними тестами. Issues створено для відстеження роботи; код і
-CI ще не опубліковані, а результати GitHub Actions очікуються.
+покрито локальними тестами. Issues створено для відстеження роботи, а
+Pull Request #53 об'єднано в `main`. CI успішно пройшов на Ubuntu, Windows
+і macOS. Git-тег `v6.0.0` залишається нествореним; посилання на нього
+наведене як прогнозоване.
