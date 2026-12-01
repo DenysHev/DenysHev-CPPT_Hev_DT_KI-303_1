@@ -26,8 +26,32 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Show CI build number
         run: echo "CI build ${{ github.run_number }}"
+
+      - name: Verify Python package and build wheel
+        working-directory: python
+        shell: bash
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install --no-build-isolation -e .
+          python -m pytest
+          ruff check .
+          ruff format --check .
+          python -m build --wheel --no-isolation
+          python -m venv .wheel-venv
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            .wheel-venv/Scripts/python.exe -m pip install dist/*.whl
+            .wheel-venv/Scripts/python.exe -m kzp_lab06 --input data/input.csv --threshold 10
+          else
+            .wheel-venv/bin/python -m pip install dist/*.whl
+            .wheel-venv/bin/python -m kzp_lab06 --input data/input.csv --threshold 10
+          fi
 
       - name: Verify on Unix
         if: runner.os != 'Windows'
@@ -43,4 +67,12 @@ jobs:
         with:
           name: jar-${{ matrix.os }}-${{ github.run_number }}
           path: target/*.jar
+          if-no-files-found: error
+
+      - name: Upload Python wheel
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-${{ github.run_number }}
+          path: python/dist/*.whl
           if-no-files-found: error

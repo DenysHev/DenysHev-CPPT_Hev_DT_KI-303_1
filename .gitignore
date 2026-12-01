@@ -4,6 +4,9 @@ target/
 # Local input and generated reports
 data/
 out/
+# The Python lab includes its own tracked sample input.
+!python/data/
+!python/data/input.csv
 
 # Compiled class files
 *.class
@@ -34,6 +37,18 @@ replay_pid*
 .idea/
 *.iml
 .vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.wheel-venv/
+python/build/
+python/dist/
+python/*.egg-info/
+python/src/*.egg-info/
 
 # OS
 .DS_Store
