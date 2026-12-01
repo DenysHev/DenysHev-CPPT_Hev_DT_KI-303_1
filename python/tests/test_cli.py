@@ -1,3 +1,5 @@
+import io
+import sys
 from pathlib import Path
 
 from kzp_lab06.cli import main
@@ -34,3 +36,20 @@ def test_cli_reports_data_error_and_returns_nonzero(tmp_path: Path, capsys) -> N
     assert result == 2
     assert "Помилка:" in captured.err
     assert captured.out == ""
+
+
+def test_cli_uses_utf8_for_legacy_console_encodings(
+    tmp_path: Path, monkeypatch
+) -> None:
+    stdout = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    stderr = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", stdout)
+    monkeypatch.setattr(sys, "stderr", stderr)
+
+    assert main(["--input", str(DATA_FILE)]) == 0
+    stdout.flush()
+    assert "ЗВІТ ПРО СКЛАД".encode("utf-8") in stdout.buffer.getvalue()
+
+    assert main(["--input", str(tmp_path / "missing.csv")]) == 2
+    stderr.flush()
+    assert "Помилка:".encode("utf-8") in stderr.buffer.getvalue()

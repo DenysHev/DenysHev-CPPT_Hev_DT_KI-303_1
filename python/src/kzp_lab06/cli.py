@@ -1,12 +1,20 @@
 """Command-line interface for inventory analysis."""
 
 import argparse
+import io
 import sys
 from collections.abc import Sequence
 
 from kzp_lab06.errors import DataError
 from kzp_lab06.loader import load_parts
 from kzp_lab06.reporting import format_report, write_report
+
+
+def _configure_utf8_output() -> None:
+    """Use UTF-8 for console streams when they support reconfiguration."""
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding="utf-8")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -26,6 +34,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI; return a process-compatible exit status."""
+    _configure_utf8_output()
     args = _build_parser().parse_args(argv)
     try:
         report = format_report(load_parts(args.input), threshold=args.threshold)
