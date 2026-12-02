@@ -17,7 +17,13 @@ setuptools.
 
 ## 3. Структура Python-проєкту
 
-Роботу ізольовано в каталозі `python/`, не змінюючи попередній Java-проєкт.
+Python-проєкт зберігається в каталозі `python/` на окремій гілці
+`LAB_06-Python`. У дереві цієї гілки залишено лише Python-пакет, його
+тести, дані, документацію та Python CI; Java-код і Maven-конфігурація
+відсутні. Java-версія лабораторної роботи №5 залишається в гілці `LAB_05`.
+Історичні `main` і `LAB_06` не переписувалися та досі містять об'єднаний
+знімок обох робіт. Гілка `LAB_06-Python` створена локально й не публікувалася.
+
 Пакет має `src/kzp_lab06/` із модулями `loader`, `analysis`, `reporting`,
 `errors`, `cli` та типізованою моделлю. Конфігурація `pyproject.toml`
 визначає Python 3.11+, setuptools, pytest, Ruff і команду
@@ -150,12 +156,15 @@ format — без зауважень, wheel успішно зібрано та �
 середовище, CLI успішно виконав звичайний і порожній сценарії. Середовище
 перевірки: Python 3.15.2. Для успішного CLI очікується код 0, для помилкового
 входу — код 2. Додатковий тест імітує CP1252-консоль і перевіряє UTF-8
-вивід українського звіту та помилки. Workflow налаштовано на Ubuntu, Windows
-і macOS. У [CI-запуску PR #53](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751296283)
-усі три платформи пройшли перевірки. Після merge успішно завершився
-[CI-запуск на main #79](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751628515);
-він створив wheel artifacts `wheel-ubuntu-latest-79`,
-`wheel-windows-latest-79` і `wheel-macos-latest-79`.
+вивід українського звіту та помилки.
+
+Актуальний workflow для `LAB_06-Python` запускає лише Python-перевірки та
+збирання wheel на Ubuntu, Windows і macOS. Історичні
+[CI-запуски PR #53](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751296283)
+і [запуск на main #79](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/46751628515)
+успішно перевірили попередній інтегрований знімок; запуск #79 створив JAR і
+wheel artifacts на трьох ОС. Вони не є CI-перевіркою нової гілки:
+`LAB_06-Python` поки локальна, тому її workflow ще не запускався.
 
 ## 9. Issues, Pull Request, CI і версія
 
@@ -173,8 +182,10 @@ Pull Request [#53 — Python-пакет для аналізу складу ав�
 післязлиттєвий CI-запуск #79 також створив JAR і wheel artifacts для всіх
 трьох платформ.
 
-Версію Python-пакета встановлено як `6.0.0`. Git-тег ще не створено.
-Очікувана назва — `v6.0.0`; [передбачуване посилання на GitHub Release/tag](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/releases/tag/v6.0.0)
+Версію Python-пакета встановлено як `6.0.0`. Тег `v6.0.0` створено та
+опубліковано для попереднього інтегрованого стану репозиторію:
+[GitHub Release/tag v6.0.0](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/releases/tag/v6.0.0).
+Він не позначає нову локальну гілку `LAB_06-Python`.
 
 ## 10. Відповіді на контрольні питання
 
@@ -260,5 +271,6 @@ Pull Request [#53 — Python-пакет для аналізу складу ав�
 вартість `Decimal` за виробником, визначає унікальних виробників і надає
 CLI для формування звіту. Позитивні, граничні та помилкові сценарії
 покрито локальними тестами. Issues створено для відстеження роботи, а
-Pull Request #53 об'єднано в `main`. CI успішно пройшов на Ubuntu, Windows
-і macOS.
+Pull Request #53 об'єднано в `main`; його історичний CI пройшов на Ubuntu,
+Windows і macOS. Код Java та Python тепер рознесено по гілках `LAB_05` і
+`LAB_06-Python`; остання створена локально, без публікації.

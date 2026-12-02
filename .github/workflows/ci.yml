@@ -1,4 +1,4 @@
-name: CI
+name: Python CI
 
 on:
   push:
@@ -19,22 +19,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Show CI build number
-        run: echo "CI build ${{ github.run_number }}"
-
-      - name: Verify Python package and build wheel
+      - name: Verify package and build wheel
         working-directory: python
         shell: bash
         run: |
@@ -52,22 +42,6 @@ jobs:
             .wheel-venv/bin/python -m pip install dist/*.whl
             .wheel-venv/bin/python -m kzp_lab06 --input data/input.csv --threshold 10
           fi
-
-      - name: Verify on Unix
-        if: runner.os != 'Windows'
-        run: ./mvnw -B verify
-
-      - name: Verify on Windows
-        if: runner.os == 'Windows'
-        run: .\mvnw.cmd -B verify
-
-      - name: Upload JAR
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: jar-${{ matrix.os }}-${{ github.run_number }}
-          path: target/*.jar
-          if-no-files-found: error
 
       - name: Upload Python wheel
         if: success()
