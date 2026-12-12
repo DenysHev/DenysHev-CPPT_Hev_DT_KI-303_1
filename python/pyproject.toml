@@ -3,9 +3,9 @@ requires = ["setuptools==84.2.1", "wheel==0.48.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kzp-lab06-inventory"
-version = "6.0.0"
-description = "CSV inventory analysis for automotive spare parts"
+name = "kzp-lab07-inventory"
+version = "7.0.0"
+description = "Object-oriented inventory analysis for automotive spare parts"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -19,6 +19,7 @@ dev = [
 
 [project.scripts]
 lab6-inventory = "kzp_lab06.cli:main"
+lab7-inventory = "kzp_lab07.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
