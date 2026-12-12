@@ -76,6 +76,11 @@ GitHub Actions перевіряє Ubuntu, Windows і macOS. Workflow збира�
 Фактично перевірено локально: 32 pytest-тести проходять, Ruff lint і format
 перевірки проходять без зауважень, wheel `kzp_lab07_inventory-7.0.0`
 успішно зібрано, а звіти lab 6 і lab 7 є ідентичними.
+У GitHub Actions успішно пройдено перевірки на Ubuntu, Windows і macOS у
+[запуску #48988025593](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/48988025593).
+Кожна ОС завантажила зібрану wheel через upload-artifact.
+Версія пакета встановлена як `7.0.0`; Git-тег `v7.0.0` у репозиторії ще
+не створено.
 
 Локальні перевірки виконуються командами:
 
@@ -97,6 +102,11 @@ python -m build --wheel --no-isolation
 | [#59](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/issues/59) | Підтипи `OriginalPart`, `ReplacementPart` і Protocol `ValuedPart` | Різні формули stock_value(), аналіз без перевірки конкретного підтипу |
 | [#60](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/issues/60) | CSV loader у об’єкти, тести і сценарії CLI | Номер рядка помилки, успішний і помилковий CLI |
 | [#61](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/issues/61) | README, REPORT, docstrings, Ruff, wheel і GitHub Actions | 32 тести, lint, format, wheel і порівняння звітів |
+
+Pull Request
+[#62 «[Lab 7] Об’єктна модель складу автозапчастин для лабораторної №7»](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/pull/62)
+об’єднано в базову гілку `main-python` merge-комітом
+`15def0fcb9ba6aa9ed98ac0f2e266308041499d4`.
 
 ## 11. Академічна доброчесність
 
