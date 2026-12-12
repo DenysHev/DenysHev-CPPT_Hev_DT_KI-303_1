@@ -38,9 +38,11 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then
             .wheel-venv/Scripts/python.exe -m pip install dist/*.whl
             .wheel-venv/Scripts/python.exe -m kzp_lab06 --input data/input.csv --threshold 10
+            .wheel-venv/Scripts/python.exe -m kzp_lab07 --input data/input.csv --threshold 10
           else
             .wheel-venv/bin/python -m pip install dist/*.whl
             .wheel-venv/bin/python -m kzp_lab06 --input data/input.csv --threshold 10
+            .wheel-venv/bin/python -m kzp_lab07 --input data/input.csv --threshold 10
           fi
 
       - name: Upload Python wheel
