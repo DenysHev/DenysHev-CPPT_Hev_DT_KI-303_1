@@ -64,3 +64,16 @@ python -m venv .wheel-venv
 У Windows замініть шляхи `.wheel-venv/bin/python` та
 `.wheel-venv/bin/pip` відповідними командами у каталозі
 `.wheel-venv/Scripts`.
+
+## Результати перевірок
+
+Локально пройдено 32 тести pytest, перевірки Ruff lint і format, збірку wheel
+та встановлення wheel в окреме середовище.
+
+Pull Request
+[#62 «[Lab 7] Об’єктна модель складу автозапчастин для лабораторної №7»](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/pull/62)
+об’єднано в `main-python`.
+
+Успішний
+[запуск GitHub Actions #48988025593](https://github.com/DenysHev/DenysHev-CPPT_Hev_DT_KI-303_1/actions/runs/48988025593)
+перевірив Ubuntu, Windows і macOS і опублікував wheel як артефакт.
